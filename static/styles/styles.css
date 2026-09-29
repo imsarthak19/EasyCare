@@ -1,0 +1,94 @@
+*{
+    scroll-behavior: smooth;
+    font-size: 18px;
+    margin: 0;
+    padding: 0;
+    
+}
+
+body{
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+#main {
+    height: 100%;
+    width: 100vw;
+    margin-top: 10px;
+}
+
+#canvas{
+    margin: auto;
+    /* border: 1px dashed black; */
+    width: 90%;
+    min-height: 100vh;
+    padding: 2.2rem;
+    box-shadow: 0 8px 30px rgba(14, 30, 37, 0.06);
+    border-radius: 12px;
+    background: white;
+}
+
+#canvas-1{
+    margin: auto;
+    /* border: 1px dashed black; */
+    width: 80%;
+    min-height: 100vh;
+    padding: 2.2rem;
+    box-shadow: 0 8px 30px rgba(14, 30, 37, 0.06);
+    border-radius: 12px;
+    background: white;
+}
+
+#form-body {
+
+    width: 350px;
+    height: auto;
+    margin: auto;
+    margin-top: 150px;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(14, 30, 37, 0.06);
+    padding: 2.2rem;
+    background: white;
+}
+
+.signup-form{
+    margin-bottom: 200px !important;
+
+}
+
+.headings {
+    margin: 5px;
+    margin-top: 10px;
+    padding-left: 20px;
+    font-weight: 400;
+}
+
+.history-data{
+    margin: auto;
+    width: 85%;
+}
+
+.availablity{
+    width: 100%;
+    display: flex;
+}
+
+.availablity-1{
+    margin: auto;
+}
+
+.history-box{
+    padding: 20px;
+    width: 100%;
+    border: 1px dotted black;
+}
+
+.dept_overview{
+    width: 90%;
+    margin: auto;
+    text-align: justify;        
+    line-height: 1.5;          
+    font-size: 16px;        
+    word-spacing: 1px;         
+    text-justify: inter-word; 
+    padding-bottom: 20px; 
+}

@@ -1,0 +1,7 @@
+POST http://127.0.0.1:5000/api/all-doctors
+Content-Type: application/json
+
+{
+  "username": "manager1",
+  "password": "manager123"
+}

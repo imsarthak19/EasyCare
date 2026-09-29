@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+        <title>Add New Doctor: EasyCare</title>
+
+
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet"/>
+
+        <link rel="stylesheet" href="../static/styles/styles.css" />
+
+        <link rel="apple-touch-icon" sizes="180x180" href="../static/images/favicon_io/apple-touch-icon.png"/>
+        <link rel="icon" type="image/png" sizes="32x32" href="../static/images/favicon_io/favicon-32x32.png"/>
+        <link rel="icon" type="image/png" sizes="16x16" href="../static/images/favicon_io/favicon-16x16.png"/>
+        <link rel="manifest" href="../static/images/favicon_io/site.webmanifest"/> 
+        <link rel="shortcut icon" href="../static/images/favicon_io/favicon.ico"/>
+    </head>
+
+    <body>
+    <!-- main login content starts here -->
+        <div id="main">
+            <div id="canvas">
+                {% with messages = get_flashed_messages(with_categories=True) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                        <div class="alert alert-{{ category }} alert-dismissible fade show py-2 px-3 mt-3 mx-auto" 
+                            style="max-width: 600px; font-size: 0.9rem;" 
+                            role="alert">
+                            {{ message }}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+
+                <div class="signup-form">
+                    <div id="logo" class="text-center my-3">
+                        <h4>Booking Appointment</h4>
+                    </div>
+                    <div>
+                        Doctor Details
+                        <div class="dept_overview">
+                            <div>
+                                Dr. {{doctor.name}}
+                            </div>
+                            
+                            <div>
+                                Department of {{doctor.department.name}}
+                            </div>
+
+                            <div>
+                                {{available_slots}}
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- STEP 1: Select DATE and Fetch Slots -->
+                    <form method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Select Date</label>
+                            <select class="form-select" name="date_id" required>
+                                <option value="">Choose a date</option>
+                                {% for d in available_dates %}
+                                    <option value="{{ d.id }}">{{ d.date }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <button type="submit" name="action" value="fetch" class="btn btn-outline-primary">
+                            Fetch Slots
+                        </button>
+                    </form>
+                    <br>
+
+                    <!-- STEP 2: Select slot AFTER fetching -->
+                    {% if selected_date_obj %}
+                    <form method="post">
+                        <input type="hidden" name="date_id" value="{{ selected_date_obj.id }}">
+
+                        <div class="mb-3">
+                            <label class="form-label">Available Slots</label>
+                            <select class="form-select" name="slot" required>
+                                <option value="">Choose a slot</option>
+
+                                {% if selected_date_obj.slot1 %}
+                                <option value="A">9:00 AM – 12:00 PM</option>
+                                {% endif %}
+
+                                {% if selected_date_obj.slot2 %}
+                                <option value="B">4:00 PM – 8:00 PM</option>
+                                {% endif %}
+                            </select>
+                        </div>
+
+                        <button type="submit" name="action" value="book" class="btn btn-primary">
+                            Book Appointment
+                        </button>
+                    </form>
+                    {% endif %}
+
+                </div>
+            </div>
+        </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    </body>
+</html>
+
+
+        
